@@ -168,10 +168,18 @@ const sendEmail = async (to, subject, htmlContent) => {
     cd frontend && npm install
     ```
 3.  **Environment Setup**:
-    Create `.env` files in both directories. Ensure you have:
-    *   `MONGO_URI`
-    *   `RESEND_API_KEY`
-    *   `FRONTEND_URL` (for CORS)
+    *   **Backend**:
+        ```bash
+        cd backend
+        cp .env.example .env
+        # Open .env and fill in your secrets (MONGO_URI, JWT_SECRET, etc.)
+        ```
+    *   **Frontend**:
+        ```bash
+        cd frontend
+        cp .env.example .env
+        # Open .env and verify REACT_APP_BACKEND_URL
+        ```
 4.  **Run Development Servers**:
     ```bash
     # Backend (Port 5000)

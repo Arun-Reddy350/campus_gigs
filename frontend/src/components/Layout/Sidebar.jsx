@@ -32,7 +32,7 @@ const Sidebar = ({ closeSidebar }) => {
   useEffect(() => {
     if (user?._id) {
       // Connect to Socket.io for notifications (and online status)
-      const backendUrl = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+      const backendUrl = process.env.REACT_APP_BACKEND_URL;
       socketRef.current = io(backendUrl, {
         query: { userId: user._id }
       });

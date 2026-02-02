@@ -19,10 +19,10 @@ app.use(helmet({
 // Trust Proxy (Required for Rate Limiting & Secure Cookies behind Render/Vercel LB)
 app.set('trust proxy', 1);
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  ...(process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(/[ ,]+/).map(url => url.trim()) : [])
-].filter(Boolean);
+const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:3000")
+  .split(/[ ,]+/)
+  .map(url => url.trim())
+  .filter(Boolean);
 
 const io = socketIo(server, {
   cors: {
